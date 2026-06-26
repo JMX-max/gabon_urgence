@@ -5,8 +5,6 @@ import 'first_aid_list_screen.dart';
 import 'historique_screen.dart';
 import 'contacts_screen.dart';
 
-/// Page racine de l'application : navigation par onglets entre les
-/// 5 grandes sections de l'app.
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
 
@@ -32,13 +30,34 @@ class _MainScreenState extends State<MainScreen> {
       bottomNavigationBar: NavigationBar(
         selectedIndex: _ongletActif,
         onDestinationSelected: (i) => setState(() => _ongletActif = i),
+        backgroundColor: Colors.white,
+        indicatorColor: const Color(0xFFCC0000),
         destinations: const [
-          NavigationDestination(icon: Icon(Icons.sos), label: 'SOS'),
-          NavigationDestination(icon: Icon(Icons.apps), label: 'Services'),
           NavigationDestination(
-              icon: Icon(Icons.medical_information), label: 'Secours'),
-          NavigationDestination(icon: Icon(Icons.history), label: 'Historique'),
-          NavigationDestination(icon: Icon(Icons.contacts), label: 'Contacts'),
+            icon: Icon(Icons.sos, color: Color(0xFFCC0000)),
+            selectedIcon: Icon(Icons.sos, color: Colors.white),
+            label: 'SOS',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.apps, color: Color(0xFFCC0000)),
+            selectedIcon: Icon(Icons.apps, color: Colors.white),
+            label: 'Services',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.medical_information, color: Color(0xFFCC0000)),
+            selectedIcon: Icon(Icons.medical_information, color: Colors.white),
+            label: 'Secours',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.history, color: Color(0xFFCC0000)),
+            selectedIcon: Icon(Icons.history, color: Colors.white),
+            label: 'Historique',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.contacts, color: Color(0xFFCC0000)),
+            selectedIcon: Icon(Icons.contacts, color: Colors.white),
+            label: 'Contacts',
+          ),
         ],
       ),
     );
